@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>POLÈNE ポレーヌ — ブランド詳細</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Shippori+Mincho:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f7f4f0;
+  --cream:#ede8e0;
+  --dark:#1c1612;
+  --brown:#3d2b1f;
+  --mid:#7a6a5a;
+  --gold:#b8966a;
+  --border:rgba(184,150,106,0.2);
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth;width:100%;margin:0;padding:0}
+body{background:var(--bg);font-family:'Shippori Mincho',serif;color:var(--dark);width:100%;max-width:100%;margin:0;padding:0}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;background:var(--dark)}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:0.4}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(28,22,18,0.5) 0%,rgba(28,22,18,0.2) 40%,rgba(28,22,18,0.9) 100%)}
+.hero-content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;padding:2.5rem 3rem 3rem}
+.hero-logo{display:flex;justify-content:center;padding-top:.5rem}
+.hero-logo img{height:32px;filter:invert(1);opacity:.85}
+.hero-center{text-align:center;padding:2rem 0}
+.hero-eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;font-weight:400;margin-bottom:1.2rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,10vw,100px);font-weight:300;color:#fff;line-height:.95;letter-spacing:-2px;margin-bottom:.4rem}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3vw,26px);font-style:italic;color:var(--gold);letter-spacing:3px;margin-bottom:1.5rem}
+.hero-line{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:0}
+.hero-line-bar{width:40px;height:1px;background:var(--gold);opacity:.5}
+.hero-line-text{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:3px;text-transform:uppercase}
+.hero-stats{display:flex;justify-content:center;border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem}
+.hero-stat{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.08);padding:.5rem}
+.hero-stat:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--gold);line-height:1}
+.stat-label{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+
+/* NAV */
+.sec-nav{background:#fff;border-bottom:1px solid var(--border);padding:0 3rem;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:0;z-index:100}
+.sec-nav::-webkit-scrollbar{display:none}
+.sec-nav-item{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);padding:1rem .9rem;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;font-weight:400;transition:color .2s,border-color .2s;flex-shrink:0}
+.sec-nav-item.active{color:var(--dark);border-bottom-color:var(--gold)}
+.sec-nav-item:hover{color:var(--dark)}
+
+/* ACCORDION */
+.accordion{border-bottom:1px solid var(--border)}
+.acc-trigger{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;cursor:pointer;background:transparent;border:none;width:100%;text-align:left;transition:background .15s}
+.acc-trigger:hover{background:rgba(184,150,106,.04)}
+.acc-trigger.open{background:rgba(184,150,106,.03)}
+.acc-left{display:flex;align-items:center;gap:1rem}
+.acc-num{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--gold);min-width:24px}
+.acc-title{font-size:14px;font-weight:500;color:var(--dark);letter-spacing:.3px}
+.acc-sub{font-size:11px;color:var(--mid);font-weight:300;margin-top:2px}
+.acc-arrow{width:20px;height:20px;flex-shrink:0;transition:transform .3s}
+.acc-arrow svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.acc-trigger.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc-body.open{max-height:3000px}
+.acc-inner{padding:0 3rem 2rem;border-top:1px solid var(--border)}
+
+/* CONTENT */
+.body-text{font-size:14px;line-height:1.9;color:#4a3f35;font-weight:300;margin-bottom:1rem}
+.sec-img{width:100%;display:block;object-fit:cover;height:240px;margin-bottom:1.5rem}
+.divider{width:32px;height:1px;background:var(--gold);margin:1rem 0}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:1.2rem 0}
+.stat-box{background:var(--bg);padding:1rem;text-align:center}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--dark);line-height:1}
+.stat-lbl{font-size:10px;color:var(--mid);letter-spacing:1px;margin-top:3px}
+
+/* タイムライン */
+.timeline{position:relative;padding:.5rem 0}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--gold) 10%,var(--gold) 90%,transparent)}
+.tl-item{display:flex;gap:1.2rem;margin-bottom:1.5rem;padding-left:.3rem}
+.tl-dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);flex-shrink:0;margin-top:5px;position:relative;z-index:1;margin-left:9px}
+.tl-dot.now{background:var(--gold)}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--gold);min-width:46px;line-height:1.1}
+.tl-content h4{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:3px}
+.tl-content p{font-size:12px;color:var(--mid);line-height:1.65;font-weight:300}
+
+/* 魅力カード */
+.charm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1rem 0}
+.charm-card{background:var(--cream);padding:1.1rem}
+.charm-icon{width:28px;height:28px;background:var(--dark);display:flex;align-items:center;justify-content:center;margin-bottom:.7rem}
+.charm-icon svg{width:14px;height:14px;fill:var(--gold)}
+.charm-card h4{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--dark);margin-bottom:.4rem}
+.charm-card p{font-size:12px;color:var(--mid);line-height:1.65;font-weight:300}
+
+/* 求人カード */
+.jobs-sec{background:var(--cream);padding:2.5rem 3rem}
+.jobs-sec h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--dark);margin-bottom:.5rem}
+.jobs-sec > p{font-size:14px;color:var(--mid);line-height:1.75;font-weight:300;margin-bottom:2rem}
+
+.store-block{margin-bottom:2.5rem}
+.store-label{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.store-badge{font-size:9px;background:var(--dark);color:var(--gold);padding:4px 12px;letter-spacing:2px;font-weight:500}
+.store-badge.opening{background:var(--gold);color:var(--dark)}
+.store-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--dark)}
+
+.job-card{background:#fff;border:1px solid var(--border);margin-bottom:1rem;overflow:hidden}
+.job-card-header{display:flex;justify-content:space-between;align-items:flex-start;padding:1.2rem 1.4rem;cursor:pointer;transition:background .15s}
+.job-card-header:hover{background:rgba(184,150,106,.04)}
+.job-card-title{font-size:15px;font-weight:500;color:var(--dark)}
+.job-card-sub{font-size:11px;color:var(--mid);margin-top:3px;font-weight:300}
+.job-card-arrow{width:18px;height:18px;transition:transform .3s;flex-shrink:0;margin-top:2px}
+.job-card-arrow svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.job-card-arrow.open{transform:rotate(180deg)}
+.job-card-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.job-card-body.open{max-height:1500px}
+.job-card-inner{padding:0 1.4rem 1.4rem;border-top:1px solid var(--border)}
+
+.jtags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.jtag{font-size:11px;color:var(--mid);background:var(--cream);padding:3px 9px;border-radius:2px}
+.jtag.hot{background:#fff3e0;color:#8a5400;font-weight:500}
+
+.detail-table{width:100%;border-collapse:collapse;margin:.8rem 0}
+.detail-table tr{border-bottom:1px solid var(--border)}
+.detail-table td{padding:.7rem .4rem;font-size:13px;vertical-align:top}
+.dt-key{color:var(--mid);font-weight:400;width:84px;font-size:11px;padding-top:.85rem!important;letter-spacing:.3px}
+.dt-val{color:var(--dark);font-weight:400;line-height:1.7}
+.dt-val strong{color:#b03a00}
+
+.dress-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:.6rem 0}
+.dress-box{background:var(--cream);padding:.7rem .9rem}
+.dk{font-size:10px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.3rem;font-weight:500}
+.dv{font-size:12px;color:var(--dark);line-height:1.5}
+
+.campaign-box{background:var(--dark);border-left:2px solid var(--gold);padding:1.2rem 1.3rem;margin:1rem 0}
+.camp-title{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:.7rem}
+.camp-item{display:flex;gap:.6rem;margin-bottom:.6rem;align-items:flex-start}
+.camp-item:last-child{margin-bottom:0}
+.camp-dot{width:5px;height:5px;background:var(--gold);flex-shrink:0;margin-top:5px}
+.camp-item p{font-size:12px;color:rgba(255,255,255,.75);line-height:1.6;font-weight:300}
+.camp-item strong{color:var(--gold)}
+
+.entry-area{margin-top:1.2rem;text-align:center}
+.entry-btn{display:inline-block;background:var(--dark);color:var(--gold);padding:13px 32px;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;font-family:'Shippori Mincho',serif;text-decoration:none;transition:background .2s}
+.entry-btn:hover{background:var(--brown)}
+.entry-note{font-size:11px;color:var(--mid);margin-top:.5rem}
+
+footer{background:var(--dark);padding:1.8rem 3rem;text-align:center}
+footer p{font-size:11px;color:rgba(255,255,255,.3);letter-spacing:1px;line-height:1.8}
+footer .g{color:var(--gold)}
+
+@media(max-width:600px){
+  .acc-trigger{padding:1.2rem 1.2rem}
+  .acc-inner{padding:0 1.2rem 1.5rem}
+  .hero-content{padding:2rem 1.5rem 2rem}
+  .sec-nav{padding:0 1rem}
+  .charm-grid{grid-template-columns:1fr}
+  .dress-grid{grid-template-columns:1fr}
+  .jobs-sec{padding:2rem 1.2rem}
+  footer{padding:1.5rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <img src="polene_boutique2.webp" alt="POLÈNE Store">
+  </div>
+  <div class="hero-content">
+    <div class="hero-logo">
+      <img src="polene_boutique1.webp" alt="POLÈNE" style="height:40px;filter:none;border-radius:0;object-fit:contain;width:auto;background:transparent" onerror="this.style.display='none';document.querySelector('.hero-logo-text').style.display='block'">
+      <div class="hero-logo-text" style="display:none;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:#fff;letter-spacing:6px">POLÈNE</div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-eyebrow">Brand Detail — Staff Guide</div>
+      <div class="hero-title">POLÈNE</div>
+      <div class="hero-sub">ポレーヌ</div>
+      <div class="hero-line">
+        <div class="hero-line-bar"></div>
+        <div class="hero-line-text">French Luxury Leather Goods / Paris 2016</div>
+        <div class="hero-line-bar"></div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="stat-num">2016</div><div class="stat-label">創業年</div></div>
+      <div class="hero-stat"><div class="stat-num">Paris</div><div class="stat-label">ブランド発祥</div></div>
+      <div class="hero-stat"><div class="stat-num">Spain</div><div class="stat-label">レザー産地</div></div>
+      <div class="hero-stat"><div class="stat-num">2店舗</div><div class="stat-label">日本展開中</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="sec-nav" id="secNav">
+  <div class="sec-nav-item active" onclick="scrollToAcc(0)">概要</div>
+  <div class="sec-nav-item" onclick="scrollToAcc(1)">歴史</div>
+  <div class="sec-nav-item" onclick="scrollToAcc(2)">魅力</div>
+  <div class="sec-nav-item" onclick="scrollToAcc(3)">世界観・店舗</div>
+  <div class="sec-nav-item" onclick="scrollToAcc(4)">セレブ・メディア</div>
+  <div class="sec-nav-item" onclick="scrollToAcc(5)">ブランドの今</div>
+  <div class="sec-nav-item" onclick="scrollToAcc(6)">募集店舗</div>
+</nav>
+
+<!-- 01 ブランド概要 -->
+<div class="accordion" id="acc0">
+  <button class="acc-trigger open" onclick="toggle(0)">
+    <div class="acc-left"><span class="acc-num">01</span><div><div class="acc-title">ブランド概要</div><div class="acc-sub">どんなブランド？</div></div></div>
+    <div class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </button>
+  <div class="acc-body open" id="body0">
+    <div class="acc-inner" style="padding-left:0;padding-right:0;padding-top:0">
+      <img src="polene_boutique2.webp" alt="POLÈNE" class="sec-img" style="height:260px;object-position:center">
+      <div style="padding:0 3rem">
+        <p class="body-text">POLÈNE（ポレーヌ）は、2016年にフランス・パリで誕生したレザーグッズブランド。デザイナーのYael Aflaloが、バッグ産業が盛んなバルセロナを拠点に、スペイン産の最高級レザーを使用したアイテムを展開する。</p>
+        <p class="body-text">「彫刻のような立体的なフォルム」「ドレープ・プリーツといった独創的なデザイン」を特徴とし、ラグジュアリーに匹敵する品質でありながら、手が届きやすい価格帯を実現。SNSで口コミが広がり、世界的に急速に認知を拡大している。</p>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val">2016</div><div class="stat-lbl">創業年</div></div>
+          <div class="stat-box"><div class="stat-val">Paris</div><div class="stat-lbl">ブランド本拠地</div></div>
+          <div class="stat-box"><div class="stat-val">Spain</div><div class="stat-lbl">レザー産地</div></div>
+        </div>
+        <p class="body-text" style="font-size:12px;color:var(--mid)">カテゴリ：バッグ / 小物 / アクセサリー</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 歴史 -->
+<div class="accordion" id="acc1">
+  <button class="acc-trigger" onclick="toggle(1)">
+    <div class="acc-left"><span class="acc-num">02</span><div><div class="acc-title">歴史</div><div class="acc-sub">創業から日本展開まで</div></div></div>
+    <div class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </button>
+  <div class="acc-body" id="body1">
+    <div class="acc-inner">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div><div class="tl-year">2016</div><div class="tl-content"><h4>パリにてブランド設立</h4><p>Yael Aflaloがデザイナーとして立ち上げ。スペイン・バルセロナの職人と組み、上質なレザーバッグの製作を開始。</p></div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div><div class="tl-year">2018</div><div class="tl-content"><h4>SNSで爆発的な話題に</h4><p>InstagramやTikTokを中心に「バゲットバッグ」などのアイコンモデルが世界中で話題に。ラグジュアリーとプチプライスの中間という独自ポジションを確立。</p></div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot now"></div>
+          <div><div class="tl-year">2022</div><div class="tl-content"><h4>日本上陸・表参道に旗艦店</h4><p>日本市場への本格参入。東京・表参道に日本初の旗艦店をオープン。感度の高い国内ファッション層に瞬く間に浸透。</p></div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot now"></div>
+          <div><div class="tl-year">2025</div><div class="tl-content"><h4>阪急うめだ・伊勢丹など百貨店展開</h4><p>大阪・阪急うめだ本店にブティックをオープン。全国の主要百貨店への展開を加速。</p></div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot now"></div>
+          <div><div class="tl-year">2026</div><div class="tl-content"><h4>GINZA SIX オープン予定（7月5日）</h4><p>銀座エリアの新拠点としてGINZA SIXへ出店。首都圏での更なる認知拡大へ。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 魅力 -->
+<div class="accordion" id="acc2">
+  <button class="acc-trigger" onclick="toggle(2)">
+    <div class="acc-left"><span class="acc-num">03</span><div><div class="acc-title">ブランドの魅力</div><div class="acc-sub">なぜ世界で売れているのか</div></div></div>
+    <div class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </button>
+  <div class="acc-body" id="body2">
+    <div class="acc-inner" style="padding-left:0;padding-right:0;padding-top:0">
+      <img src="polene_wall.jpg" alt="POLÈNE Products" class="sec-img" style="height:260px;object-position:center 30%">
+      <div style="padding:0 3rem">
+        <div class="charm-grid">
+          <div class="charm-card">
+            <div class="charm-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+            <h4>スペイン産最高級レザー</h4>
+            <p>バルセロナの熟練職人が手がける、最高品質のスペイン産レザーを使用。本物のラグジュアリーブランドに匹敵する質感と耐久性。</p>
+          </div>
+          <div class="charm-card">
+            <div class="charm-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+            <h4>彫刻のような立体フォルム</h4>
+            <p>ドレープ・プリーツ・曲線美を活かした唯一無二のデザイン。持つだけでスタイリングに個性が生まれる。</p>
+          </div>
+          <div class="charm-card">
+            <div class="charm-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h4>クワイエット・ラグジュアリー</h4>
+            <p>過度なロゴや装飾を排除したミニマルなデザイン。「静かな高級感」というトレンドをリードするブランド。</p>
+          </div>
+          <div class="charm-card">
+            <div class="charm-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <h4>手の届くラグジュアリー</h4>
+            <p>エルメスやセリーヌに匹敵する素材・製法でありながら、より手が届きやすい価格帯。SNS世代の新しいラグジュアリー観を体現。</p>
+          </div>
+          <div class="charm-card">
+            <div class="charm-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <h4>幅広い年代・スタイルに対応</h4>
+            <p>20代のトレンド好きから、50代以上の上質志向まで。カジュアルにもフォーマルにも溶け込む万能さが強み。</p>
+          </div>
+          <div class="charm-card">
+            <div class="charm-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h4>SNS・口コミで広がる人気</h4>
+            <p>インフルエンサーや一般ユーザーによる投稿で世界中に波及。「次に欲しいバッグ」として常に上位にランクイン。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 世界観・店舗 -->
+<div class="accordion" id="acc3">
+  <button class="acc-trigger" onclick="toggle(3)">
+    <div class="acc-left"><span class="acc-num">04</span><div><div class="acc-title">世界観・店舗ビジュアル</div><div class="acc-sub">空間から伝わるブランドの哲学</div></div></div>
+    <div class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </button>
+  <div class="acc-body" id="body3">
+    <div class="acc-inner" style="padding-left:0;padding-right:0;padding-top:0">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px">
+        <img src="polene_store1.jpg" alt="POLÈNE Store" style="width:100%;height:220px;object-fit:cover;display:block">
+        <img src="polene_store2.jpg" alt="POLÈNE Store" style="width:100%;height:220px;object-fit:cover;display:block">
+      </div>
+      <div style="padding:1.5rem 3rem">
+        <p class="body-text">POLÈNEの店舗空間は、ブランドの哲学そのもの。ベージュ・ストーン・ブラウンを基調とした落ち着きある内装に、彫刻的な什器が並ぶ。バッグひとつひとつが作品のように展示され、訪れるだけで特別な体験を提供する。</p>
+        <p class="body-text">表参道旗艦店は建築家との協業による空間設計。アーチ状のディスプレイや有機的な曲線のインテリアが、バッグのシルエットと共鳴する。</p>
+      </div>
+      <img src="polene_store3.jpg" alt="POLÈNE Store Detail" style="width:100%;height:240px;object-fit:cover;display:block;margin-top:2px">
+    </div>
+  </div>
+</div>
+
+<!-- 05 セレブ・メディア -->
+<div class="accordion" id="acc4">
+  <button class="acc-trigger" onclick="toggle(4)">
+    <div class="acc-left"><span class="acc-num">05</span><div><div class="acc-title">セレブリティ・メディア掲載</div><div class="acc-sub">誰が愛用？どこで話題？</div></div></div>
+    <div class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </button>
+  <div class="acc-body" id="body4">
+    <div class="acc-inner">
+      <p class="body-text">接客時に使えるブランドのエピソードです。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0">
+        <span style="border:1px solid rgba(184,150,106,.4);color:var(--mid);font-size:11px;padding:5px 12px;letter-spacing:.5px">VOGUE France</span>
+        <span style="border:1px solid var(--gold);color:var(--dark);font-size:11px;padding:5px 12px;letter-spacing:.5px;font-weight:500">TikTok バイラル</span>
+        <span style="border:1px solid rgba(184,150,106,.4);color:var(--mid);font-size:11px;padding:5px 12px;letter-spacing:.5px">WWD Japan</span>
+        <span style="border:1px solid rgba(184,150,106,.4);color:var(--mid);font-size:11px;padding:5px 12px;letter-spacing:.5px">Harper's Bazaar</span>
+        <span style="border:1px solid var(--gold);color:var(--dark);font-size:11px;padding:5px 12px;letter-spacing:.5px;font-weight:500">世界の著名インフルエンサー</span>
+        <span style="border:1px solid rgba(184,150,106,.4);color:var(--mid);font-size:11px;padding:5px 12px;letter-spacing:.5px">ELLE</span>
+      </div>
+      <div style="background:var(--cream);padding:1rem 1.2rem;border-left:2px solid var(--gold);margin:.8rem 0">
+        <p style="font-size:13px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--dark);line-height:1.7">"ラグジュアリーバッグの民主化。職人技と手の届く価格の両立が、新しい世代のラグジュアリー観を変えている"</p>
+        <p style="font-size:11px;color:var(--mid);margin-top:.5rem;letter-spacing:1px">— ファッションメディア各誌の評</p>
+      </div>
+      <p class="body-text" style="font-size:12px;color:var(--mid)">特にTikTokでの「開封動画」「コーデ動画」が世界的にバイラル。若い世代を中心に「次に買いたいバッグ」の代名詞となっている。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 06 ブランドの今 -->
+<div class="accordion" id="acc5">
+  <button class="acc-trigger" onclick="toggle(5)">
+    <div class="acc-left"><span class="acc-num">06</span><div><div class="acc-title">ブランドの今・将来性</div><div class="acc-sub">働く場所として選ぶ理由</div></div></div>
+    <div class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </button>
+  <div class="acc-body" id="body5">
+    <div class="acc-inner">
+      <p class="body-text">POLÈNEは現在、「クワイエット・ラグジュアリー」というグローバルトレンドのど真ん中に位置するブランド。急激なSNS発の人気を実店舗展開へと着実に転換し、日本でも2022年の表参道出店を皮切りに、阪急うめだ・大丸など主要百貨店へと拡大を続けている。</p>
+      <p class="body-text">2026年7月にはGINZA SIXへのオープニングが予定されており、日本市場での存在感はさらに高まる段階。ブランドの急成長フェーズを現場から支えられるタイミングです。</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1rem 0">
+        <div style="background:var(--dark);padding:1rem;text-align:center">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);font-weight:300">急成長中</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;letter-spacing:1px">世界的SNS人気</div>
+        </div>
+        <div style="background:var(--dark);padding:1rem;text-align:center">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);font-weight:300">拡大フェーズ</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;letter-spacing:1px">日本店舗展開中</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 募集店舗 -->
+<div class="accordion" id="acc6">
+  <button class="acc-trigger" onclick="toggle(6)">
+    <div class="acc-left"><span class="acc-num">07</span><div><div class="acc-title">募集店舗</div><div class="acc-sub">表参道店 / GINZA SIX（7/5オープン）</div></div></div>
+    <div class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </button>
+  <div class="acc-body" id="body6">
+    <div class="jobs-sec" style="padding:1.5rem 2rem 2rem">
+
+      <!-- 共通キャンペーン -->
+      <div class="campaign-box" style="margin-bottom:2rem">
+        <div class="camp-title">✦ スペシャルキャンペーン（全店共通）</div>
+        <div class="camp-item"><div class="camp-dot"></div><p><strong>キャリア手当10万円</strong>：同職種2年以上の経験×フルタイム勤務可能な方は全員対象。1ヶ月勤務後の給与に一括支給。</p></div>
+        <div class="camp-item"><div class="camp-dot"></div><p><strong>来社特典 ¥1,000ギフトカード</strong>：新宿オフィスでの登録会に参加された方にプレゼント。</p></div>
+      </div>
+
+      <!-- 共通条件 -->
+      <div style="background:var(--cream);border:1px solid var(--border);padding:1rem 1.2rem;margin-bottom:2rem">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:.6rem">全店舗共通条件</div>
+        <div class="dress-grid">
+          <div class="dress-box"><div class="dk">時給</div><div class="dv"><strong style="color:#b03a00">未経験 ¥1,500〜 / 経験者 ¥1,650〜</strong></div></div>
+          <div class="dress-box"><div class="dk">月収目安</div><div class="dv">25.2万〜27.7万円＋残業手当</div></div>
+          <div class="dress-box"><div class="dk">制服</div><div class="dv">全身貸与（シューズは白スニーカー自前）</div></div>
+          <div class="dress-box"><div class="dk">髪色</div><div class="dv">自然な色（金髪NG）</div></div>
+          <div class="dress-box"><div class="dk">ネイル</div><div class="dv">スキンカラー</div></div>
+          <div class="dress-box"><div class="dk">アクセ</div><div class="dv">POLÈNEのアクセならOK</div></div>
+        </div>
+      </div>
+
+      <!-- 表参道店 -->
+      <div class="store-block">
+        <div class="store-label">
+          <div class="store-badge">表参道店</div>
+          <div class="store-name">POLÈNE 表参道</div>
+        </div>
+        <p style="font-size:12px;color:var(--mid);margin-bottom:1rem">東京都港区南青山5丁目 ／ 表参道駅 徒歩すぐ ／ 営業時間 11:00〜19:00</p>
+
+        <!-- 販売スタッフ -->
+        <div class="job-card">
+          <div class="job-card-header" onclick="toggleJob('omo-sales')">
+            <div>
+              <div class="job-card-title">ショップ販売スタッフ</div>
+              <div class="job-card-sub">接客販売 / 募集6名</div>
+            </div>
+            <div class="job-card-arrow" id="jarrow-omo-sales"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+          <div class="job-card-body" id="jbody-omo-sales">
+            <div class="job-card-inner">
+              <div class="jtags">
+                <span class="jtag">週2日〜OK</span><span class="jtag">時短相談可</span><span class="jtag">制服全身貸与</span>
+                <span class="jtag">個人予算なし</span><span class="jtag">正社員登用相談可</span><span class="jtag">外国籍OK</span>
+              </div>
+              <table class="detail-table">
+                <tr><td class="dt-key">応募資格</td><td class="dt-val">ファッション業界の販売経験（半年以上）または飲食・ホテルでの接客経験</td></tr>
+                <tr><td class="dt-key">勤務時間</td><td class="dt-val">実働8時間シフト制（休憩60分）／時短相談可</td></tr>
+                <tr><td class="dt-key">休日</td><td class="dt-val">週2日以上出勤できる方（曜日固定も相談可）</td></tr>
+                <tr><td class="dt-key">期間</td><td class="dt-val">3ヶ月以上の長期 ／ 正社員へのステップも相談可</td></tr>
+                <tr><td class="dt-key">主な業務</td><td class="dt-val">接客販売・ラッピング・レジ補助・商品陳列・在庫管理・店内美化</td></tr>
+              </table>
+              <div class="entry-area">
+                <a class="entry-btn" href="https://www.staff-b.com/detail/243152/" target="_blank" rel="noopener">求人詳細はこちらから ↗</a>
+                <p class="entry-note">※外部サイト（staff-b.com）に移動します</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 商品管理 -->
+        <div class="job-card">
+          <div class="job-card-header" onclick="toggleJob('omo-boh')">
+            <div>
+              <div class="job-card-title">商品管理スタッフ（バックヤード）</div>
+              <div class="job-card-sub">BOH / 未経験OK / 募集3名</div>
+            </div>
+            <div class="job-card-arrow" id="jarrow-omo-boh"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+          <div class="job-card-body" id="jbody-omo-boh">
+            <div class="job-card-inner">
+              <div class="jtags">
+                <span class="jtag">未経験OK</span><span class="jtag">週2日〜OK</span><span class="jtag">時短相談可</span>
+                <span class="jtag">個人予算なし</span><span class="jtag">外国籍OK（日常会話レベル）</span>
+              </div>
+              <table class="detail-table">
+                <tr><td class="dt-key">応募資格</td><td class="dt-val">未経験OK（整理整頓・細かい作業が好きな方歓迎）</td></tr>
+                <tr><td class="dt-key">勤務時間</td><td class="dt-val">実働8時間シフト制（休憩60分）／時短相談可</td></tr>
+                <tr><td class="dt-key">休日</td><td class="dt-val">週2日以上出勤できる方（曜日固定も相談可）</td></tr>
+                <tr><td class="dt-key">主な業務</td><td class="dt-val">商品の納品・検品・在庫管理・ピッキング・タグ付け・店内清掃・販売サポート</td></tr>
+              </table>
+              <div class="entry-area">
+                <a class="entry-btn" href="https://www.staff-b.com/detail/243153/" target="_blank" rel="noopener">求人詳細はこちらから ↗</a>
+                <p class="entry-note">※外部サイト（staff-b.com）に移動します</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GINZA SIX -->
+      <div class="store-block">
+        <div class="store-label">
+          <div class="store-badge opening">OPENING 7/5</div>
+          <div class="store-name">POLÈNE GINZA SIX</div>
+        </div>
+        <p style="font-size:12px;color:var(--mid);margin-bottom:.5rem">東京都中央区銀座6丁目10-1 ／ 銀座駅 徒歩すぐ ／ 営業時間 10:30〜20:30</p>
+        <p style="font-size:12px;color:var(--gold);margin-bottom:1rem;font-weight:500">※即日開始可能な方はオープンまで表参道店で研修あり。安心してスタートできます！</p>
+
+        <!-- 販売スタッフ -->
+        <div class="job-card">
+          <div class="job-card-header" onclick="toggleJob('gsix-sales')">
+            <div>
+              <div class="job-card-title">ショップ販売スタッフ</div>
+              <div class="job-card-sub">接客販売 / オープニング / 募集4名</div>
+            </div>
+            <div class="job-card-arrow" id="jarrow-gsix-sales"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+          <div class="job-card-body" id="jbody-gsix-sales">
+            <div class="job-card-inner">
+              <div class="jtags">
+                <span class="jtag hot">オープニング</span><span class="jtag">週2日〜OK</span><span class="jtag">時短相談可</span>
+                <span class="jtag">制服全身貸与</span><span class="jtag">個人予算なし</span><span class="jtag">外国籍OK</span>
+              </div>
+              <table class="detail-table">
+                <tr><td class="dt-key">応募資格</td><td class="dt-val">ファッション業界の販売経験（半年以上）または飲食・ホテルでの接客経験</td></tr>
+                <tr><td class="dt-key">スタート</td><td class="dt-val">オープニング ／ 即日〜 ※オープンまでは表参道店で勤務</td></tr>
+                <tr><td class="dt-key">勤務時間</td><td class="dt-val">実働8時間シフト制（休憩60分）／時短相談可</td></tr>
+                <tr><td class="dt-key">休日</td><td class="dt-val">週2日以上出勤できる方（曜日固定も相談可）</td></tr>
+                <tr><td class="dt-key">主な業務</td><td class="dt-val">接客販売・ラッピング・レジ補助・商品陳列・在庫管理・店内美化</td></tr>
+              </table>
+              <div class="entry-area">
+                <a class="entry-btn" href="https://www.staff-b.com/detail/243149/" target="_blank" rel="noopener">求人詳細はこちらから ↗</a>
+                <p class="entry-note">※外部サイト（staff-b.com）に移動します</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 商品管理 -->
+        <div class="job-card">
+          <div class="job-card-header" onclick="toggleJob('gsix-boh')">
+            <div>
+              <div class="job-card-title">商品管理スタッフ（バックヤード）</div>
+              <div class="job-card-sub">BOH / 未経験OK / オープニング / 募集2名</div>
+            </div>
+            <div class="job-card-arrow" id="jarrow-gsix-boh"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+          <div class="job-card-body" id="jbody-gsix-boh">
+            <div class="job-card-inner">
+              <div class="jtags">
+                <span class="jtag hot">オープニング</span><span class="jtag">未経験OK</span><span class="jtag">週2日〜OK</span>
+                <span class="jtag">時短相談可</span><span class="jtag">外国籍OK（日常会話レベル）</span>
+              </div>
+              <table class="detail-table">
+                <tr><td class="dt-key">応募資格</td><td class="dt-val">未経験OK（整理整頓・細かい作業が好きな方歓迎）</td></tr>
+                <tr><td class="dt-key">スタート</td><td class="dt-val">オープニング ／ 即日〜 ※オープンまでは表参道店で勤務</td></tr>
+                <tr><td class="dt-key">勤務時間</td><td class="dt-val">実働8時間シフト制（休憩60分）／時短相談可</td></tr>
+                <tr><td class="dt-key">主な業務</td><td class="dt-val">商品の納品・検品・在庫管理・ピッキング・タグ付け・店内清掃・販売サポート</td></tr>
+              </table>
+              <div class="entry-area">
+                <a class="entry-btn" href="https://www.staff-b.com/detail/243150/" target="_blank" rel="noopener">求人詳細はこちらから ↗</a>
+                <p class="entry-note">※外部サイト（staff-b.com）に移動します</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><span class="g">POLÈNE</span> ／ Polene Japan 株式会社 ／ Brand Detail Page</p>
+  <p>© 2026 Staffing Agency — Brand Recruitment Guide ／ 社内限定・外部共有不可</p>
+</footer>
+
+<script>
+const bodies = document.querySelectorAll('.acc-body');
+const triggers = document.querySelectorAll('.acc-trigger');
+const navItems = document.querySelectorAll('.sec-nav-item');
+
+function toggle(i) {
+  const isOpen = bodies[i].classList.contains('open');
+  bodies[i].classList.toggle('open', !isOpen);
+  triggers[i].classList.toggle('open', !isOpen);
+  updateNav();
+}
+
+function scrollToAcc(i) {
+  const el = document.getElementById('acc' + i);
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  if (!bodies[i].classList.contains('open')) {
+    bodies[i].classList.add('open');
+    triggers[i].classList.add('open');
+  }
+  updateNav();
+}
+
+function updateNav() {
+  bodies.forEach((b, i) => {
+    navItems[i].classList.toggle('active', b.classList.contains('open'));
+  });
+}
+
+function toggleJob(id) {
+  const body = document.getElementById('jbody-' + id);
+  const arrow = document.getElementById('jarrow-' + id);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  body.style.maxHeight = isOpen ? '0px' : '1500px';
+  arrow.classList.toggle('open', !isOpen);
+}
+
+window.addEventListener('scroll', () => {
+  let current = 0;
+  document.querySelectorAll('.accordion').forEach((el, i) => {
+    if (el.getBoundingClientRect().top <= 80) current = i;
+  });
+  navItems.forEach((item, i) => item.classList.toggle('active', i === current));
+}, {passive: true});
+</script>
+</body>
+</html>
